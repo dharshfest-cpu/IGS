@@ -1,0 +1,213 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+
+/* ======================
+   SIDEBAR
+====================== */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#0f172a;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#38bdf8;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    margin-bottom:12px;
+}
+
+.sidebar ul li a{
+    display:block;
+    padding:15px;
+    background:#1e293b;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#2563eb;
+}
+
+
+/* ======================
+   MAIN CONTAINER
+====================== */
+
+.container{
+    margin-left:270px;
+    padding:40px;
+}
+
+
+/* ======================
+   FORM DESIGN
+====================== */
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:400px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+
+/* ======================
+   BUTTON
+====================== */
+
+button{
+    width:100%;
+    background:black;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:20px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+
+/* ======================
+   TABLE
+====================== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+}
+
+
+/* ======================
+   RESPONSIVE DESIGN
+====================== */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+        padding:20px;
+    }
+
+    form{
+        width:100%;
+    }
+
+}
+/* ANIMATIONS */
+
+.card{
+  transition:0.4s;
+  animation:fadeUp 0.8s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 10px 25px rgba(37,99,235,0.2);
+}
+
+.table-box{
+  animation:fadeUp 1s ease;
+}
+
+.header{
+  animation:slideDown 0.8s ease;
+}
+
+.btn{
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.03);
+}
+
+/* KEYFRAMES */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes slideDown{
+
+  from{
+    opacity:0;
+    transform:translateY(-30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}

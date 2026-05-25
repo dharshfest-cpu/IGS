@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2563eb,#0f172a);
+}
+
+.login-box{
+    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    background:#2563eb;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 20px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.login-box h2{
+    margin-bottom:10px;
+    color:#0f172a;
+    font-size:28px;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#0f172a;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    border-color:#2563eb;
+    outline:none;
+    box-shadow:0 0 5px rgba(37,99,235,0.4);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.footer{
+    margin-top:20px;
+    color:#64748b;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">
+IG
+</div>
+
+<h2>Invoice Generator</h2>
+
+<p class="subtitle">
+Login to access your dashboard
+</p>
+
+<div class="input-group">
+<label>Username</label>
+<input type="text" id="username" placeholder="Enter username">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+</div>
+
+<button onclick="login()">
+Login
+</button>
+
+<div class="footer">
+Secure Admin & User Access
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "admin" && password === "1234"){
+
+        window.location.href = "Dashboard1.html";
+    }
+
+    else if(username === "user" && password === "12345"){
+
+        window.location.href = "Dashboard1.html";
+    }
+
+    else{
+
+        alert("Invalid Username or Password");
+    }
+}
+
+</script>
+
+</body>
+</html>

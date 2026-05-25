@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Details</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  display:flex;
+  background:#f1f5f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  height:100vh;
+  background:linear-gradient(180deg,#0f172a,#1e293b);
+  color:white;
+  padding:20px;
+  position:fixed;
+}
+
+.sidebar h2{
+  text-align:center;
+  margin-bottom:30px;
+  color:#38bdf8;
+}
+
+.sidebar a{
+  display:block;
+  padding:12px;
+  margin:8px 0;
+  background:#1e293b;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.main{
+  margin-left:260px;
+  padding:30px;
+  width:100%;
+}
+
+/* FORM */
+.form-box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+/* TABLE */
+.table-box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  border:1px solid #ddd;
+  padding:10px;
+  text-align:center;
+}
+
+.delete-btn{
+  background:red;
+  color:white;
+  border:none;
+  padding:6px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Invoice Generator</h2>
+
+  <a href="Dashboard1.html">🏠 Dashboard</a>
+  <a href="customer.html">👤 Customer</a>
+  <a href="product.html">📦 Product</a>
+  <a href="invoice.html">🧾 Invoice</a>
+  <a href="invoice-list.html">📊 Invoice List</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Customer Details</h1>
+
+<!-- FORM -->
+<div class="form-box">
+
+<input type="text" id="name" placeholder="Customer Name">
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="phone" placeholder="Phone">
+<textarea id="address" placeholder="Address"></textarea>
+
+<button onclick="addCustomer()">Add Customer</button>
+<button onclick="saveAndNext()" style="margin-top:10px; background:#16a34a;">
+  Save & Next
+</button>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+<h3>Customer List</h3>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Address</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="customerTable"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let customers = JSON.parse(localStorage.getItem("customers")) || [];
+
+function addCustomer(){
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+
+  // Validation
+  if(!name || !email || !phone || !address){
+    alert("Fill all fields");
+    return;
+  }
+
+  // Customer object
+  const customerData = {
+    name,
+    email,
+    phone,
+    address
+  };
+
+  // Send data to backend
+  fetch("http://localhost:3000/customers", {
+
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(customerData)
+
+  })
+
+  .then(res => res.json())
+
+  .then(data => {
+
+    alert("Customer Added Successfully");
+
+    // Save local storage
+    customers.push(customerData);
+
+    localStorage.setItem(
+      "customers",
+      JSON.stringify(customers)
+    );
+
+    // Refresh table
+    renderTable();
+
+    // Clear input fields
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("address").value = "";
+
+    console.log(data);
+
+  })
+
+  .catch(err => {
+
+    console.log("Error:", err);
+
+    alert("Database Error");
+
+  });
+
+}
+function renderTable(){
+
+  let table = document.getElementById("customerTable");
+  table.innerHTML = "";
+
+  customers.forEach((c,index)=>{
+
+    table.innerHTML += `
+      <tr>
+        <td>${c.name}</td>
+        <td>${c.email}</td>
+        <td>${c.phone}</td>
+        <td>${c.address}</td>
+        <td>
+          <button class="delete-btn" onclick="deleteCustomer(${index})">X</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function deleteCustomer(index){
+  customers.splice(index,1);
+  localStorage.setItem("customers", JSON.stringify(customers));
+  renderTable();
+}
+
+renderTable();
+function saveAndNext(){
+
+  if(customers.length === 0){
+    alert("First add customer");
+    return;
+  }
+
+  // last customer select pannrom
+  let lastCustomer = customers[customers.length - 1];
+
+  // save for next page
+  localStorage.setItem("selectedCustomer", JSON.stringify(lastCustomer));
+
+  // go to product page
+  window.location.href = "product.html";
+}
+
+</script>
+
+</body>
+</html>

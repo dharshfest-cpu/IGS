@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f1f5f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:linear-gradient(180deg,#0f172a,#1e293b);
+    color:white;
+    position:fixed;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#38bdf8;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin:8px 0;
+    background:#1e293b;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.main{
+    margin-left:260px;
+    padding:30px;
+    width:100%;
+}
+
+.header{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.form-box, .table-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    padding:12px;
+    width:100%;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.delete-btn{
+    background:red;
+    padding:6px 10px;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>Invoice Generator</h2>
+
+  <a href="Dashboard1.html">🏠 Dashboard</a>
+  <a href="customer.html">👤 Customer</a>
+  <a href="product.html">📦 Product</a>
+  <a href="invoice.html">🧾 Invoice</a>
+  <a href="invoice-list.html">📊 Invoice List</a>
+  </div>
+
+
+<div class="main">
+
+<div class="header">
+<h1>Product Details</h1>
+</div>
+
+<!-- FORM -->
+<div class="form-box">
+
+<input type="text" id="product_name" placeholder="Product Name">
+<input type="number" id="quantity" placeholder="Quantity">
+<input type="number" id="price" placeholder="Unit Price">
+<input type="number" id="gst" placeholder="GST %">
+
+<button onclick="addProduct()">Add Product</button>
+<button onclick="saveAndNext()" style="margin-top:10px; background:#16a34a;">
+  Save & Next
+</button>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+<h3>Added Products</h3>
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Qty</th>
+<th>Price</th>
+<th>GST</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function addProduct(){
+
+    let productName = document.getElementById("product_name").value.trim();
+    let quantity = document.getElementById("quantity").value;
+    let price = document.getElementById("price").value;
+    let gst = document.getElementById("gst").value;
+
+    if(!productName || !quantity || !price || !gst){
+        alert("Fill all fields");
+        return;
+    }
+
+    let product = {
+        productName,
+        quantity,
+        price,
+        gst
+    };
+
+    products.push(product);
+
+    localStorage.setItem("products", JSON.stringify(products));
+
+    renderTable();
+
+    document.getElementById("product_name").value="";
+    document.getElementById("quantity").value="";
+    document.getElementById("price").value="";
+    document.getElementById("gst").value="";
+}
+
+function renderTable(){
+
+    let table = document.getElementById("productTable");
+    table.innerHTML = "";
+
+    products.forEach((p,index)=>{
+
+        table.innerHTML += `
+        <tr>
+            <td>${p.productName}</td>
+            <td>${p.quantity}</td>
+            <td>${p.price}</td>
+            <td>${p.gst}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteProduct(${index})">X</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function deleteProduct(index){
+    products.splice(index,1);
+    localStorage.setItem("products", JSON.stringify(products));
+    renderTable();
+}
+
+// LOAD ON START
+renderTable();
+function saveAndNext(){
+
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+
+  if(products.length === 0){
+    alert("First add at least one product");
+    return;
+  }
+
+  // save products for invoice page
+  localStorage.setItem("selectedProducts", JSON.stringify(products));
+
+  // go to invoice page
+  window.location.href = "invoice.html";
+}
+
+</script>
+
+</body>
+</html>

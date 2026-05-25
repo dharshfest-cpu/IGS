@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice List</title>
+
+  <style>
+
+    body{
+      font-family: Arial;
+      padding: 30px;
+    }
+
+    h1{
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table, th, td{
+      border: 1px solid black;
+    }
+
+    th, td{
+      padding: 12px;
+      text-align: center;
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <h1>Invoice List</h1>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Invoice No</th>
+        <th>Customer Name</th>
+        <th>Total</th>
+        <th>Date</th>
+      </tr>
+
+    </thead>
+
+    <tbody id="invoiceTableBody">
+
+    </tbody>
+
+  </table>
+
+
+  <script>
+
+// GET INVOICES FROM LOCAL STORAGE
+
+let invoices =
+JSON.parse(localStorage.getItem("invoices")) || [];
+
+let rows = "";
+
+if(invoices.length === 0){
+
+  rows = `
+    <tr>
+      <td colspan="5">
+        No Invoice Found
+      </td>
+    </tr>
+  `;
+
+}else{
+
+  invoices.forEach((invoice,index) => {
+
+    rows += `
+      <tr>
+
+        <td>${index + 1}</td>
+
+        <td>
+          ${invoice.invoice_no || "-"}
+        </td>
+
+        <td>
+          ${invoice.customer_name || "-"}
+        </td>
+
+        <td>
+          ₹${invoice.total || 0}
+        </td>
+
+        <td>
+          ${invoice.date || "-"}
+        </td>
+
+      </tr>
+    `;
+
+  });
+
+}
+
+document.getElementById("invoiceTableBody").innerHTML =
+rows;
+
+</script>
+</body>
+</html>

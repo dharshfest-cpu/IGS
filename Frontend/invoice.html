@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Professional Invoice</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  padding: 30px;
+}
+
+.container{
+  width: 700px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.header{
+  text-align: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+}
+
+.header h1{ margin:0; }
+
+.sub{
+  font-size: 12px;
+  color: gray;
+}
+
+button{
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  cursor: pointer;
+  background: #1e88e5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+button:hover{
+  background: #1565c0;
+}
+
+.invoice-box{
+  margin-top: 25px;
+  padding: 20px;
+  border-top: 2px dashed #ccc;
+  position: relative;
+}
+
+.invoice-box::before{
+  content: "INVOICE";
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60px;
+  color: rgba(0,0,0,0.05);
+  font-weight: bold;
+  z-index: 0;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+table, th, td{
+  border: 1px solid #ddd;
+}
+
+th, td{
+  padding: 10px;
+  text-align: left;
+}
+
+.total{
+  text-align: right;
+  font-size: 18px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+@media print {
+  body{ background: white; }
+  button{ display:none; }
+  .container{
+    box-shadow:none;
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>DMTech Solutions Pvt Ltd</h1>
+    <div class="sub">Invoice Billing System | Trichy, India</div>
+  </div>
+
+  <button onclick="generateInvoice()">Generate Invoice</button>
+
+  <div class="invoice-box" id="invoiceBox"></div>
+
+</div>
+
+<script>
+
+function generateInvoice(){
+
+  // 🔥 DATA FROM PREVIOUS PAGES
+  let customer = JSON.parse(localStorage.getItem("selectedCustomer"));
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+
+  if(!customer){
+    alert("No customer found");
+    return;
+  }
+
+  if(products.length === 0){
+    alert("No products found");
+    return;
+  }
+
+  let date = new Date().toLocaleDateString();
+
+  let rows = "";
+  let grandTotal = 0;
+  let grandGST = 0;
+  let grandSubtotal = 0;
+
+  products.forEach(p => {
+
+    let subtotal = p.price * p.quantity;
+    let gstAmount = (subtotal * p.gst) / 100;
+    let total = subtotal + gstAmount;
+
+    grandSubtotal += subtotal;
+    grandGST += gstAmount;
+    grandTotal += total;
+
+    rows += `
+      <tr>
+        <td>${p.productName}</td>
+        <td>₹${p.price}</td>
+        <td>${p.quantity}</td>
+        <td>₹${subtotal}</td>
+        <td>₹${gstAmount}</td>
+        <td>₹${total}</td>
+      </tr>
+    `;
+  });
+
+  const invoiceHTML = `
+    <h2>Invoice</h2>
+    <p><strong>Date:</strong> ${date}</p>
+    <p><strong>Customer:</strong> ${customer.name}</p>
+
+    <table>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+        <th>GST</th>
+        <th>Total</th>
+      </tr>
+      ${rows}
+    </table>
+
+    <div class="total">
+      <p>Subtotal: ₹${grandSubtotal}</p>
+      <p>GST: ₹${grandGST}</p>
+      <h3>Grand Total: ₹${grandTotal}</h3>
+    </div>
+
+    <button onclick="window.print()">Print Invoice</button>
+  `;
+// SAVE INVOICE
+
+let invoices =
+JSON.parse(localStorage.getItem("invoices")) || [];
+
+let invoiceData = {
+
+  invoice_no: "INV" + Math.floor(Math.random() * 10000),
+
+  customer_name: customer.name,
+
+  total: grandTotal,
+
+  date: date
+
+};
+
+invoices.push(invoiceData);
+
+localStorage.setItem(
+  "invoices",
+  JSON.stringify(invoices)
+);
+
+  document.getElementById("invoiceBox").innerHTML = invoiceHTML;
+}
+
+</script>
+
+</body>
+</html>
